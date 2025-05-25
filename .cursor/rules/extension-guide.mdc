@@ -1,0 +1,49 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# Extension Guide
+
+This guide explains how to extend the job scraper functionality.
+
+## Adding a New Job Source
+
+To add a new job site scraper (e.g., Glassdoor):
+
+1. Add a new method to the [JobScraper](mdc:scraper.py) class:
+```python
+def scrape_glassdoor(self, job_title, location=""):
+    """Scrape job listings from Glassdoor"""
+    print("Scraping Glassdoor...")
+    jobs = []
+    
+    # Implementation goes here
+    
+    return jobs
+```
+
+2. Update [main.py](mdc:main.py) to call the new method:
+```python
+# Scrape from Glassdoor
+glassdoor_jobs = scraper.scrape_glassdoor(job_title, location)
+print(f"Found {len(glassdoor_jobs)} jobs from Glassdoor")
+
+# Update all_jobs to include the new source
+all_jobs = indeed_jobs + linkedin_jobs + glassdoor_jobs
+```
+
+3. Add a toggle in [config.py](mdc:config.py):
+```python
+# Add this line in the sources section
+SCRAPE_GLASSDOOR = True
+```
+
+## Enhancing Data Processing
+
+To add new data processing features, modify [data_processor.py](mdc:data_processor.py):
+
+1. Add new functions for specific processing tasks
+2. Update the `process_and_save_data` function to use these new features
+3. Add any new configuration options to [config.py](mdc:config.py)
+

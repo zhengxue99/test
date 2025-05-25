@@ -1,0 +1,39 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# Data Processing Guide
+
+The [data_processor.py](mdc:data_processor.py) file handles processing and saving job data.
+
+## Main Function
+
+- `process_and_save_data(jobs)`: Takes a list of job dictionaries, processes them, and saves to files
+
+## Data Structure
+
+Each job dictionary should have the following structure:
+```python
+{
+    'title': 'Job Title',
+    'company': 'Company Name',
+    'location': 'Job Location',
+    'description': 'Job Description',
+    'source': 'Source Website',
+    'url': 'Job URL'
+}
+```
+
+## Output Formats
+
+- CSV file (always created)
+- Excel file (created if there are more than 5 job listings)
+
+## Statistics
+
+After processing, the function prints summary statistics including:
+- Total number of jobs found
+- Jobs by source
+- Top job titles
+

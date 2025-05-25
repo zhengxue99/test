@@ -1,0 +1,31 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# Scraper Guide
+
+The [scraper.py](mdc:scraper.py) file contains the `JobScraper` class which handles scraping job listings from different websites.
+
+## Main Methods
+
+- `scrape_indeed(job_title, location)`: Scrapes job listings from Indeed
+- `scrape_linkedin(job_title, location)`: Scrapes job listings from LinkedIn
+- `_get_soup(url)`: Helper method to get BeautifulSoup object with retry mechanism
+
+## How to Add a New Job Source
+
+To add a new job source (e.g., Glassdoor), follow these steps:
+
+1. Add a new method to the `JobScraper` class following the pattern of existing methods
+2. Implement the URL building, parsing, and data extraction logic
+3. Return a list of job dictionaries with the same structure as existing methods
+4. Update the `main.py` file to call your new method and process its results
+
+## Handling Rate Limiting
+
+The scraper includes built-in mechanisms to handle rate limiting:
+- Random delays between requests
+- User agent headers to appear more like a regular browser
+- Retry mechanism for failed requests
+

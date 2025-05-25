@@ -1,0 +1,37 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# Configuration Guide
+
+The [config.py](mdc:config.py) file contains all the configuration settings for the job scraper.
+
+## Job Search Settings
+
+- `DEFAULT_JOB_TITLE`: Default job title to search for
+- `DEFAULT_LOCATION`: Default location to search in (empty for any location)
+
+## Sources Configuration
+
+- `SCRAPE_INDEED`: Toggle to enable/disable Indeed scraping
+- `SCRAPE_LINKEDIN`: Toggle to enable/disable LinkedIn scraping
+
+## Request Settings
+
+- `REQUEST_TIMEOUT`: Maximum time in seconds to wait for a response
+- `REQUEST_DELAY`: Time in seconds to wait between requests
+- `MAX_RETRIES`: Number of times to retry a failed request
+
+## Output Settings
+
+- `OUTPUT_DIR`: Directory where output files will be saved
+- `SAVE_AS_CSV`: Toggle to enable/disable CSV output
+- `SAVE_AS_EXCEL`: Toggle to enable/disable Excel output
+
+## Environment Variables
+
+The application also supports overriding settings with environment variables:
+- `JOB_TITLE`: Override the job title
+- `LOCATION`: Override the location
+
